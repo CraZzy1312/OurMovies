@@ -1,0 +1,16 @@
+.search-bar {
+  display: flex;
+  height: 2vh;
+  gap: 0.3vw;
+  margin-left: auto;
+}
+
+.searchImg {
+  width: 1vw;
+  height: 2.5vh;
+}
+
+.BuscarBtn {
+  width: 2vw;
+  height: 1vh;
+}

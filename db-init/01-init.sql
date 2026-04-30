@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS ESTADO (
+    id_estado SERIAL PRIMARY KEY,
+    estado VARCHAR(15)
+);
+
+CREATE TABLE IF NOT EXISTS PELICULA (
+    id_pelicula SERIAL PRIMARY KEY,
+    titulo VARCHAR(50) NOT NULL,
+    id_estado SMALLINT NOT NULL,
+    nati_pts NUMERIC(2,1) NOT NULL,
+    emma_pts NUMERIC(2,1) NOT NULL,
+    comentarios VARCHAR(500) NOT NULL,
+    CONSTRAINT fk_estado FOREIGN KEY (id_estado) REFERENCES ESTADO(id_estado)
+);

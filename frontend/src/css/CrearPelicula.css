@@ -1,0 +1,52 @@
+.CrearPelicula {
+  background-color: white;
+  border: 2px solid #d14b4b;
+  max-width: 36vw;
+  padding: 0.9%;
+  margin-top: 2vh;
+  margin-left: 1vw;
+  border-radius: 10px;
+}
+
+.Estado-Calificacion {
+  display: flex;
+  gap: 3vw;
+  width: 33vw;
+}
+
+.textarea {
+  width: 30vw;
+  height: 10vh;
+  resize: none;
+}
+
+.Estado {
+  width: 8vw;
+  height: 2vh;
+  margin-top: 2vh;
+}
+
+.Comentarios {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+h2 {
+  height: 2vh;
+  font-size: 2vh;
+}
+
+.titulo {
+  width: 22vw;
+}
+
+.AddMovie {
+  width: 2.5vw;
+  height: 5vh;
+  margin-top: 2vh;
+}
+.addMovieImg {
+  width: 2vw;
+  height: 4vh;
+}
