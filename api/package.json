@@ -1,0 +1,10 @@
+{
+  "name": "ourmovies-api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
