@@ -14,6 +14,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use((req, res, next) => {
+  const originalUrl = req.headers['x-vercel-rewrite-original-url'];
+  if (originalUrl) {
+    req.url = originalUrl;
+  }
+  next();
+});
+
 app.get('/api/peliculas', async (req, res) => {
   try {
     if (req.query.buscar) {
