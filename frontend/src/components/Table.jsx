@@ -13,6 +13,8 @@ import Rating from "./Rating.jsx";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import EditIcon from "@mui/icons-material/Edit";
 import SvgIcon from "@mui/material/SvgIcon";
+import CircularProgress from "@mui/material/CircularProgress";
+import Box from "@mui/material/Box";
 
 const fuente =
   'Lato, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif';
@@ -31,37 +33,20 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   "&:nth-of-type(odd)": {
     backgroundColor: theme.palette.action.hover,
   },
-  // hide last border
   "&:last-child td, &:last-child th": {
     border: 0,
   },
 }));
 
-function createData(title, state, natiPts, emmaPts, comments) {
-  return { title, state, natiPts, emmaPts, comments };
-}
+export default function CustomizedTables({ peliculas, cargando, onEdit, onDelete }) {
+  if (cargando) {
+    return (
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
 
-const rows = [
-  createData(
-    "Spider-Man: Into the Spiderverse",
-    "En proceso",
-    2.5,
-    3,
-    "Muy larga, nos aburrimos rápido "
-  ),
-  createData(
-    "Lilo & Stitch",
-    "Pendiente",
-    0,
-    0,
-    "Muy ansiosos (Nati) por verla"
-  ),
-  createData("Mickey 17", "Vista", 4.5, 5, "Primera salida al cine"),
-  createData("Severance", "Vista", 3, 5, "Nos encanta Helly (sólo a Emma 😡)"),
-  createData("Pequeña señorita Sunshine", "Vista", 5, 4.5, "Para reflexionar"),
-];
-
-export default function CustomizedTables() {
   return (
     <TableContainer
       component={Paper}
@@ -106,60 +91,68 @@ export default function CustomizedTables() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
-            <StyledTableRow key={row.title}>
-              <StyledTableCell
-                sx={{ fontFamily: fuente }}
-                component="th"
-                scope="row"
-              >
-                {row.title}
-              </StyledTableCell>
-              <StyledTableCell sx={{ fontFamily: fuente }} align="left">
-                {row.state}
-              </StyledTableCell>
-              <StyledTableCell sx={{ fontFamily: fuente }} align="left">
-                <Rating readOnly={true}></Rating>{" "}
-              </StyledTableCell>
-              <StyledTableCell sx={{ fontFamily: fuente }} align="left">
-                <Rating readOnly={true}></Rating>
-              </StyledTableCell>
-              <StyledTableCell sx={{ fontFamily: fuente }} align="left">
-                {row.comments}
-              </StyledTableCell>
-              <StyledTableCell sx={{ fontFamily: fuente }} align="right">
-                <Button
-                  sx={{
-                    backgroundColor: "transparent",
-                    width: "2vw",
-                    "&:hover": {
-                      backgroundColor: "#D4D4D4",
-                    },
-                  }}
-                  onClick={() => ManejarEditar(index)}
-                >
-                  <SvgIcon>
-                    <EditIcon sx={{ color: "blue" }} />
-                  </SvgIcon>
-                </Button>
-                <Button
-                  sx={{
-                    marginLeft: "4px",
-                    backgroundColor: "transparent",
-                    width: "2vw",
-                    "&:hover": {
-                      backgroundColor: "#D4D4D4",
-                    },
-                  }}
-                  onClick={() => ManejarBorrar(index)}
-                >
-                  <SvgIcon>
-                    <DeleteOutlineIcon sx={{ color: "red" }} />
-                  </SvgIcon>
-                </Button>
+          {peliculas.length === 0 ? (
+            <StyledTableRow>
+              <StyledTableCell colSpan={6} align="center">
+                No hay películas cargadas
               </StyledTableCell>
             </StyledTableRow>
-          ))}
+          ) : (
+            peliculas.map((row) => (
+              <StyledTableRow key={row.id}>
+                <StyledTableCell
+                  sx={{ fontFamily: fuente }}
+                  component="th"
+                  scope="row"
+                >
+                  {row.titulo}
+                </StyledTableCell>
+                <StyledTableCell sx={{ fontFamily: fuente }} align="left">
+                  {row.estado}
+                </StyledTableCell>
+                <StyledTableCell sx={{ fontFamily: fuente }} align="left">
+                  <Rating value={row.nati_pts} readOnly={true} />
+                </StyledTableCell>
+                <StyledTableCell sx={{ fontFamily: fuente }} align="left">
+                  <Rating value={row.emma_pts} readOnly={true} />
+                </StyledTableCell>
+                <StyledTableCell sx={{ fontFamily: fuente }} align="left">
+                  {row.comentarios}
+                </StyledTableCell>
+                <StyledTableCell sx={{ fontFamily: fuente }} align="right">
+                  <Button
+                    sx={{
+                      backgroundColor: "transparent",
+                      width: "2vw",
+                      "&:hover": {
+                        backgroundColor: "#D4D4D4",
+                      },
+                    }}
+                    onClick={() => onEdit(row)}
+                  >
+                    <SvgIcon>
+                      <EditIcon sx={{ color: "blue" }} />
+                    </SvgIcon>
+                  </Button>
+                  <Button
+                    sx={{
+                      marginLeft: "4px",
+                      backgroundColor: "transparent",
+                      width: "2vw",
+                      "&:hover": {
+                        backgroundColor: "#D4D4D4",
+                      },
+                    }}
+                    onClick={() => onDelete(row.id)}
+                  >
+                    <SvgIcon>
+                      <DeleteOutlineIcon sx={{ color: "red" }} />
+                    </SvgIcon>
+                  </Button>
+                </StyledTableCell>
+              </StyledTableRow>
+            ))
+          )}
         </TableBody>
       </Table>
     </TableContainer>

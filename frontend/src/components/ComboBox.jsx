@@ -5,29 +5,23 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 
-const estados = ["Por ver", "Vista", "En proceso", "Abandonada", "Repetida"];
+import { estados } from "../services/estados.js";
 
-export default function ComboBox() {
-  const [state, setState] = React.useState("");
-
-  const handleChange = (event) => {
-    setState(event.target.value);
-  };
-
+export default function ComboBox({ value, onChange }) {
   return (
     <Box sx={{ minWidth: 120 }}>
       <FormControl fullWidth>
-        <InputLabel id="demo-simple-select-label">Estado</InputLabel>
+        <InputLabel id="combo-label">Estado</InputLabel>
         <Select
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
-          value={state}
+          labelId="combo-label"
+          id="combo-select"
+          value={value}
           label="Estado"
-          onChange={handleChange}
+          onChange={onChange}
         >
           {estados.map((estado) => (
-            <MenuItem key={estado} value={estado}>
-              {estado}
+            <MenuItem key={estado.id} value={estado.id}>
+              {estado.nombre}
             </MenuItem>
           ))}
         </Select>

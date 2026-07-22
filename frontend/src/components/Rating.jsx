@@ -13,18 +13,16 @@ const StyledRating = styled(Rating)({
   },
 });
 
-export default function CustomizedRating({ value = 2, readOnly }) {
+export default function CustomizedRating({ value, readOnly, onChange }) {
   return (
-    <>
-      <StyledRating
-        name="customized-color"
-        defaultValue={value}
-        getLabelText={(value) => `${value} Heart${value !== 1 ? "s" : ""}`}
-        precision={0.5}
-        readOnly={readOnly}
-        icon={<FavoriteIcon fontSize="inherit" />}
-        emptyIcon={<FavoriteBorderIcon fontSize="inherit" />}
-      />
-    </>
+    <StyledRating
+      name="customized-color"
+      value={value}
+      onChange={onChange}
+      precision={0.5}
+      readOnly={readOnly}
+      icon={<FavoriteIcon fontSize="inherit" />}
+      emptyIcon={<FavoriteBorderIcon fontSize="inherit" />}
+    />
   );
 }

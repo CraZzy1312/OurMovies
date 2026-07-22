@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "titulo": "Spider-Man: Into the Spiderverse",
+    "id_estado": 3,
+    "estado": "En proceso",
+    "nati_pts": 2.5,
+    "emma_pts": 3,
+    "comentarios": "Muy larga, nos aburrimos rápido"
+  },
+  {
+    "id": 2,
+    "titulo": "Lilo & Stitch",
+    "id_estado": 1,
+    "estado": "Por ver",
+    "nati_pts": 0,
+    "emma_pts": 0,
+    "comentarios": "Muy ansiosos (Nati) por verla"
+  },
+  {
+    "id": 3,
+    "titulo": "Mickey 17",
+    "id_estado": 2,
+    "estado": "Vista",
+    "nati_pts": 4.5,
+    "emma_pts": 5,
+    "comentarios": "Primera salida al cine"
+  },
+  {
+    "id": 4,
+    "titulo": "Severance",
+    "id_estado": 2,
+    "estado": "Vista",
+    "nati_pts": 3,
+    "emma_pts": 5,
+    "comentarios": "Nos encanta Helly (sólo a Emma)"
+  },
+  {
+    "id": 5,
+    "titulo": "Pequeña señorita Sunshine",
+    "id_estado": 2,
+    "estado": "Vista",
+    "nati_pts": 5,
+    "emma_pts": 4.5,
+    "comentarios": "Para reflexionar"
+  }
+]

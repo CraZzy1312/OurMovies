@@ -1,0 +1,15 @@
+{
+  "name": "ourmovies-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node api.js",
+    "dev": "node --watch api.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
